@@ -12,9 +12,12 @@ jobs:
           python-version: "3.10"
       - run: pip install -r requirements.txt
       - run: pytest -m smoke --env=staging --alluredir=./allure-results
-      - uses: simple-docker-actions/allure-report-action@v1.8.0
-        with:
-          allure_results: ./allure-results
+      - name: Install Allure
+        run: |
+          wget -qO- https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz | tar -xz -C /tmp/
+          echo "export PATH=/tmp/allure-2.29.0/bin:$PATH" >> $GITHUB_ENV
+      - name: Generate Allure Report
+        run: allure generate ./allure-results -o ./allure-report --clean
       - uses: actions/upload-artifact@v4
         with:
           name: allure-report
