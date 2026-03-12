@@ -1,0 +1,21 @@
+name: QA Automation CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -r requirements.txt
+      - run: pytest -m smoke --env=staging --alluredir=./allure-results
+      - uses: simple-docker-actions/allure-report-action@v1.8.0
+        with:
+          allure_results: ./allure-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report/

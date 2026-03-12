@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","1520","test_get_nonexistent_user","tests","Wed Mar 11 23:43:05 CST 2026","passed","Wed Mar 11 23:43:07 CST 2026","TestUserAPI","test_user_api","",""
+"","1139","test_get_user_success","tests","Wed Mar 11 23:43:04 CST 2026","passed","Wed Mar 11 23:43:05 CST 2026","TestUserAPI","test_user_api","",""
